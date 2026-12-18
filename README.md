@@ -2,38 +2,50 @@
 
 **Windows 10 and 11, x64** · **Rust** · **v0.5.1**
 
-Mochi is a native Windows app written in Rust that puts an animated cat or dog on your desktop. Choose from ten pets, drag yours to a favorite spot, and hover nearby. A cat might swat at the pointer. A dog might offer a paw. Both can leap for treats while you keep control of the mouse.
+Mochi is a native Windows app written in Rust. Choose from [five cats and five dogs](#meet-the-pets), drag your companion to a favorite spot, and hover nearby to play. Your pet follows the pointer while you keep control of the mouse.
 
-<p align="center">
-  <img src="evidence/cursor-contact.png" width="620" alt="Maple and other pets reaching the pointer tip with a raised paw, a low pounce, or a high jump">
-</p>
+![Ginger crouches, leaps to catch a fish, then eats it from a bowl.](docs/fish-chase.png)
+
+*Ginger, the orange tabby, playing Chase cursor with a fish.*
 
 ## Quick start
 
-1. Double-click `Mochi.exe` to run the packaged app without an installer. Working from a Git checkout? [Build from source](#build-from-source) first.
-2. Look near the lower-right corner of your primary display for Mochi, the Ragdoll cat.
-3. Right-click the pet or its system tray icon and select **Choose pet**. The picker stays open so you can try several pets. Press **Esc** or click outside to finish.
-4. Try **Chase cursor → Fish**. Move the mouse to lead your pet, then pause so it can leap, catch the fish, and eat it.
+1. Double-click `Mochi.exe` to run the packaged app without an installer. If you have a Git checkout, [build from source](#build-from-source) first.
+2. On first launch, look near the lower-right corner of your primary display for Mochi, the Ragdoll cat.
+3. Right-click the pet or its tray icon to open the menu. Try the two options below. Click either screenshot to enlarge it.
+
+| Choose pet | Chase cursor → Fish |
+| :---: | :---: |
+| [![Windows pet picker with Maple selected among five cats and five dogs](docs/choose-pet.png)](docs/choose-pet.png) | [![Mochi beside the Chase cursor menu showing food, toys, and pointer controls](docs/chase-cursor.png)](docs/chase-cursor.png) |
+| Select a name to switch instantly. The picker stays open so you can try another pet. Press **Esc** or click outside to finish. | Move the fish with your mouse, then pause to let your pet jump and catch it. Click the pet to stop playing. |
 
 **Lost your pet?** Right-click the tray icon and select **Bring here**. Only one pet runs at a time. Launching the app again shows a hidden pet or opens its menu.
 
 ## Meet the pets
 
-| Cats | Dogs |
-| --- | --- |
-| **Mochi** · Ragdoll | **Biscuit** · Welsh corgi |
-| **Ginger** · Orange tabby | **Maple** · Golden retriever |
-| **Luna** · British Shorthair | **Koda** · Siberian husky |
-| **Pip** · Tuxedo | **Dot** · Dalmatian |
-| **Peaches** · Calico | **Toffee** · Dachshund |
+Switching pets keeps the same position, size, and focus timer. The app remembers your last choice when you reopen it.
 
-**Cats** groom, knead, stalk, stretch, and pounce. Try **More actions → Laser chase** to guide a darting red light with your mouse.
+### Cats
 
-**Dogs** bow, sniff, wag their tails, and roll over for belly rubs. Choose **Play fetch** to throw a tennis ball and watch your dog bring it back.
+| Mochi | Ginger | Luna | Pip | Peaches |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/pets/mochi.png" width="144" alt="Blue-eyed white cat with gray ears and tail"> | <img src="docs/pets/ginger.png" width="144" alt="Orange striped cat with green eyes"> | <img src="docs/pets/luna.png" width="144" alt="Plush gray cat with amber eyes"> | <img src="docs/pets/pip.png" width="144" alt="Black cat with a white bib and socks"> | <img src="docs/pets/peaches.png" width="144" alt="White cat with orange and black patches"> |
+| Ragdoll | Orange tabby | British Shorthair | Tuxedo | Calico |
+
+Cats groom, knead, stalk, stretch, and pounce. Choose **More actions → Laser chase** and guide the red dot with your mouse. Bring it close to watch your cat swat at it.
+
+### Dogs
+
+| Biscuit | Maple | Koda | Dot | Toffee |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/pets/biscuit.png" width="144" alt="Short-legged tan and white corgi with tall ears"> | <img src="docs/pets/maple.png" width="144" alt="Golden puppy with floppy ears and a red collar"> | <img src="docs/pets/koda.png" width="144" alt="Gray and white husky with blue eyes"> | <img src="docs/pets/dot.png" width="144" alt="White dog with black spots and a blue collar"> | <img src="docs/pets/toffee.png" width="144" alt="Chocolate and tan dachshund with long ears"> |
+| Welsh corgi | Golden retriever | Siberian husky | Dalmatian | Dachshund |
+
+Dogs bow, sniff, wag their tails, and roll over for belly rubs. Choose **Play fetch** to throw a tennis ball and watch your dog bring it back. Tap a front paw or choose **Give paw** for a handshake.
 
 ## Play with the pointer
 
-Hover near an idle pet for a quarter of a second. Keep the pointer low for a pounce or raise it for a jump. After landing, the pet keeps watching. Move the pointer to the opposite side to prompt [another jump](evidence/maple-replay.png).
+Hover near an idle pet for a quarter of a second. Keep the pointer low for a pounce or raise it for a jump. Your pet [aims its front paws at the pointer tip](evidence/cursor-contact.png). After landing, the pet keeps watching. Move the pointer to the opposite side to prompt [another jump](evidence/maple-replay.png).
 
 For a longer game, right-click and open **Chase cursor**.
 
