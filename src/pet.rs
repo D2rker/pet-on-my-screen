@@ -17,6 +17,7 @@ pub enum Companion {
     Luna,
     Pip,
     Peaches,
+    Tom,
     Biscuit,
     Maple,
     Koda,
@@ -24,12 +25,13 @@ pub enum Companion {
     Toffee,
 }
 impl Companion {
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 11] = [
         Self::Mochi,
         Self::Ginger,
         Self::Luna,
         Self::Pip,
         Self::Peaches,
+        Self::Tom,
         Self::Biscuit,
         Self::Maple,
         Self::Koda,
@@ -43,6 +45,7 @@ impl Companion {
             Self::Luna => "Luna · British Shorthair",
             Self::Pip => "Pip · Tuxedo",
             Self::Peaches => "Peaches · Calico",
+            Self::Tom => "Tom · Cartoon cat",
             Self::Biscuit => "Biscuit · Welsh corgi",
             Self::Maple => "Maple · Golden retriever",
             Self::Koda => "Koda · Siberian husky",
@@ -50,6 +53,26 @@ impl Companion {
             Self::Toffee => "Toffee · Dachshund",
         }
     }
+    pub fn portrait(self, size: u32) -> RgbaImage {
+        // Embed the small gallery portraits so opening the picker never decodes ten full atlases.
+        let bytes: &[u8] = match self {
+            Self::Mochi => include_bytes!("../docs/pets/mochi.png"),
+            Self::Ginger => include_bytes!("../docs/pets/ginger.png"),
+            Self::Luna => include_bytes!("../docs/pets/luna.png"),
+            Self::Pip => include_bytes!("../docs/pets/pip.png"),
+            Self::Peaches => include_bytes!("../docs/pets/peaches.png"),
+            Self::Tom => include_bytes!("../docs/pets/tom.png"),
+            Self::Biscuit => include_bytes!("../docs/pets/biscuit.png"),
+            Self::Maple => include_bytes!("../docs/pets/maple.png"),
+            Self::Koda => include_bytes!("../docs/pets/koda.png"),
+            Self::Dot => include_bytes!("../docs/pets/dot.png"),
+            Self::Toffee => include_bytes!("../docs/pets/toffee.png"),
+        };
+        let mut image = image::load_from_memory(bytes).unwrap().into_rgba8();
+        premultiply(&mut image);
+        resize(&image, size, size, FilterType::Lanczos3)
+    }
+
     pub fn dog(self) -> bool {
         matches!(
             self,
@@ -128,7 +151,7 @@ impl Pet {
             return pet;
         }
         pet.states.clear();
-        // Indices run left to right, then top to bottom. Each sheet has four gait frames.
+        // Indices run left to right, then top to bottom.
         let mut clip = |name: &str, frames: &[u8], fps, repeat| {
             pet.states.insert(
                 name.into(),
@@ -148,19 +171,32 @@ impl Pet {
         );
         clip("idle_blink", &[0, 1, 0], 6, false);
         clip("idle_look", &[9, 9, 0], 3, false);
-        clip("sit", &[0, 0, 1, 0], 4, false);
         clip("walk", &[4, 5, 6, 7], if who.dog() { 7 } else { 5 }, true);
-        clip("run", &[4, 5, 6, 7], 11, true);
+        if who == Companion::Tom {
+            clip("run", &[20, 21, 22, 23, 24, 25, 26, 27], 20, true);
+            clip("sit", &[28, 28, 29, 28], 4, false);
+            clip("petting", &[29, 30, 30, 29], 3, true);
+            clip("petting_happy", &[30, 30, 29, 28], 3, false);
+            clip("drag", &[31], 2, false);
+        } else {
+            let run = if who.dog() {
+                [4, 5, 6, 7]
+            } else {
+                [20, 21, 22, 23]
+            };
+            clip("run", &run, 11, true);
+            clip("sit", &[0, 0, 1, 0], 4, false);
+            clip("petting", &[1, 2, 2, 1], 3, true);
+            clip("petting_happy", &[2, 2, 2, 0], 3, false);
+            clip("drag", &[3], 2, false);
+        }
         clip("sleep_enter", &[9, 9, 8], 3, false);
         clip("sleep", &[8], 1, true);
         clip("wake", &[9, 11, 0], 3, false);
         clip("stretch", &[9, 11, 11, 11, 0], 4, false);
-        clip("drag", &[3], 2, false);
         clip("fall", &[3, 9], 5, false);
         clip("land", &[9, 0], 5, false);
         clip("happy", &[0, 2, 2, 2, 0, 2], 4, false);
-        clip("petting", &[1, 2, 2, 1], 3, true);
-        clip("petting_happy", &[2, 2, 2, 0], 3, false);
         clip("eat", &[10], 1, false);
         clip("roll", &[9, 14, 14, 14, 14, 9], 3, false);
         if who.dog() {
@@ -279,6 +315,20 @@ impl Sheet {
             }
             frames.insert(name, scaled);
         };
+        if who == Companion::Tom {
+            // Tom's sheet has four columns, with two rows for the running cycle.
+            let src = image::load_from_memory(include_bytes!("../pets/tom.png"))
+                .unwrap()
+                .into_rgba8();
+            let side = src.width() / 4;
+            for i in 0..4 * (src.height() / side) {
+                add(
+                    i.to_string(),
+                    src.view(i % 4 * side, i / 4 * side, side, side).to_image(),
+                );
+            }
+            return Self { size, frames };
+        }
         if who != Companion::Mochi {
             // Hand-aligned ground lines keep paws stationary across each 4x4 sheet.
             let (bytes, floor): (&[u8], [u32; 16]) = match who {
@@ -345,7 +395,7 @@ impl Sheet {
                         1195, 1195,
                     ],
                 ),
-                Companion::Mochi => unreachable!(),
+                Companion::Mochi | Companion::Tom => unreachable!(),
             };
             let source = image::load_from_memory_with_format(bytes, ImageFormat::Png)
                 .unwrap()
@@ -379,7 +429,7 @@ impl Sheet {
                 Companion::Koda | Companion::Pip => 2,
                 Companion::Dot | Companion::Peaches => 3,
                 Companion::Toffee => 4,
-                Companion::Mochi => unreachable!(),
+                Companion::Mochi | Companion::Tom => unreachable!(),
             };
             let mut poses = |bytes: &[u8], start: usize, xs: [u32; 5], ys: &[u32], side: u32| {
                 let src = image::load_from_memory(bytes).unwrap().into_rgba8();
@@ -427,6 +477,13 @@ impl Sheet {
                     [0, 315, 606, 958, 1261],
                     &[0, 309, 613, 920, 1247],
                     347,
+                );
+                poses(
+                    include_bytes!("../pets/cats-run.png"),
+                    20,
+                    [0, 314, 637, 947, 1254],
+                    &[0, 314, 628, 940, 1254],
+                    314,
                 );
             }
             return Self { size, frames };
@@ -502,6 +559,80 @@ const SHOW: &[&str] = &[
     "idle",
 ];
 
+// Mouse coordinates are fractions of the usable display so a size or DPI
+// change keeps the route on screen. Speed and contact use pet widths.
+pub struct Mouse {
+    pos: f64,
+    goal: f64,
+    leg: usize,
+    run_at: u64,
+    pub right: bool,
+}
+
+impl Mouse {
+    pub fn image(who: Companion, frame: u32, size: u32) -> RgbaImage {
+        use std::sync::OnceLock;
+        static POPPY: OnceLock<RgbaImage> = OnceLock::new();
+        static JERRY: OnceLock<RgbaImage> = OnceLock::new();
+        let (sheet, bytes): (_, &[u8]) = if who == Companion::Tom {
+            (&JERRY, include_bytes!("../pets/jerry.png"))
+        } else {
+            (&POPPY, include_bytes!("../pets/poppy.png"))
+        };
+        let src = sheet.get_or_init(|| {
+            let mut img = image::load_from_memory(bytes).unwrap().into_rgba8();
+            premultiply(&mut img);
+            img
+        });
+        let side = src.width() / 4;
+        let tile = image::imageops::crop_imm(
+            src,
+            frame % 4 * src.width() / 4,
+            frame / 4 * side,
+            side,
+            side,
+        );
+        resize(&*tile, size, size, FilterType::Triangle)
+    }
+
+    pub fn frame(&self, now: u64, tagged: bool) -> u32 {
+        if tagged {
+            7
+        } else if now < self.run_at {
+            if self.run_at - now < 150 { 6 } else { 4 }
+        } else if now - self.run_at < 120 {
+            5
+        } else {
+            ((now - self.run_at) / 65 % 4) as u32
+        }
+    }
+
+    fn turn(&mut self) {
+        let edge = fastrand::f64() * 0.06;
+        self.goal = if self.right { 1. - edge } else { edge };
+    }
+
+    pub fn step(&mut self, now: u64, dt: f64, width: f64, tagged: bool) -> f64 {
+        // Reserve a quarter pet width on each end for the mouse's radius.
+        let span = (width - 0.5).max(0.01);
+        if !tagged && now >= self.run_at {
+            let dx = self.goal - self.pos;
+            let speed = if now - self.run_at < 320 { 4.6 } else { 3.1 };
+            let step = speed * dt.min(0.05) / span;
+            if dx.abs() <= step {
+                self.pos = self.goal;
+                self.right = !self.right;
+                self.leg = (self.leg + 1) % 3;
+                self.run_at = now + if self.leg == 0 { 4000 } else { 230 };
+                self.turn();
+            } else {
+                self.pos += step.copysign(dx);
+            }
+        }
+        0.25 + self.pos * span
+    }
+}
+
 pub struct Scene {
     pub who: Companion,
     pet: Pet,
@@ -514,6 +645,7 @@ pub struct Scene {
     pub chase: bool,
     pub laser: bool,
     pub lure: Option<Lure>,
+    pub mouse: Option<Mouse>,
     velocity: (f64, f64),
     pub caught: Option<(f64, f64)>,
     near_since: Option<u64>,
@@ -553,6 +685,7 @@ impl Scene {
             chase: false,
             laser: false,
             lure: None,
+            mouse: None,
             velocity: (0., 0.),
             caught: None,
             near_since: None,
@@ -706,6 +839,7 @@ impl Scene {
         self.chase = false;
         self.laser = false;
         self.lure = None;
+        self.mouse = None;
         self.velocity = (0., 0.);
         self.caught = None;
         self.near_since = None;
@@ -777,7 +911,7 @@ impl Scene {
         }
     }
     pub fn pointer_only(&self) -> bool {
-        self.chase && !self.laser && self.lure.is_none()
+        self.chase && !self.laser && self.lure.is_none() && self.mouse.is_none()
     }
     // Distances are fractions of the displayed pet size. Keep watching a
     // moving pointer after landing, but don't keep jumping at a parked mouse.
@@ -790,6 +924,7 @@ impl Scene {
         let seated = self.reach.is_some() && self.state != "jump";
         if !enabled
             || self.lure.is_some()
+            || self.mouse.is_some()
             || self.laser
             || self.show != 0
             || (!self.pointer_only() && (self.quiet || dx.hypot(dy) > radius))
@@ -911,6 +1046,7 @@ impl Scene {
             Companion::Luna => (0.32, -0.14),
             Companion::Ginger | Companion::Pip => (0.26, -0.14),
             Companion::Peaches => (0.24, -0.10),
+            Companion::Tom => (0.314, -0.175),
             Companion::Biscuit => (0.17, 0.18),
             Companion::Maple => (0.03, 0.11),
             Companion::Koda => (0.21, 0.09),
@@ -923,6 +1059,7 @@ impl Scene {
             return match self.who {
                 Companion::Mochi => (0.26, 0.38),
                 Companion::Toffee => (0.30, 0.395),
+                Companion::Tom => (0.334, 0.372),
                 _ if self.who.dog() => (0.345, 0.39),
                 _ => (0.30, 0.405),
             };
@@ -931,6 +1068,7 @@ impl Scene {
             Companion::Mochi => (0.305, 0.09),
             Companion::Luna => (0.385, 0.115),
             Companion::Pip => (0.41, 0.135),
+            Companion::Tom => (0.325, 0.110),
             Companion::Ginger | Companion::Peaches => (0.385, 0.135),
             Companion::Biscuit => (0.38, 0.09),
             Companion::Maple => (0.385, 0.0),
@@ -1010,6 +1148,28 @@ impl Scene {
             self.play("eat", now);
         }
     }
+    pub fn toggle_mouse(&mut self, now: u64, x: f64, width: f64) {
+        let stop = self.mouse.is_some();
+        self.cancel(now);
+        if stop {
+            return;
+        }
+        let right = x < width / 2.;
+        let start = x + if right { 1. } else { -1. };
+        let mut mouse = Mouse {
+            pos: ((start - 0.25) / (width - 0.5).max(0.01)).clamp(0., 1.),
+            goal: 0.,
+            leg: 0,
+            run_at: now + 350,
+            right,
+        };
+        mouse.turn();
+        self.direction = if right { 1 } else { -1 };
+        self.chase = true;
+        self.next_pounce = now + 550;
+        self.mouse = Some(mouse);
+        self.play(if self.who.dog() { "bow" } else { "crawl" }, now);
+    }
     pub fn start_chase(&mut self, lure: Lure, now: u64) {
         self.cancel(now);
         self.chase = true;
@@ -1020,9 +1180,9 @@ impl Scene {
     // Distances and velocity use pet widths so the same chase works at every DPI.
     // The jump has a fixed destination. Pulling the lure away can make it miss.
     pub fn pursue(&mut self, now: u64, dt: f64, dx: f64, dy: f64, size: i32) -> (f64, f64) {
-        let Some(lure) = self.lure else {
+        if self.lure.is_none() && self.mouse.is_none() {
             return (0., 0.);
-        };
+        }
         let dog = self.who.dog();
         if self.state == "jump" {
             if now < self.until {
@@ -1039,6 +1199,14 @@ impl Scene {
                 return (0., 0.);
             }
             if self.caught.is_some() {
+                if let Some(mouse) = self.mouse.as_mut() {
+                    mouse.run_at = now + 260;
+                    self.caught = None;
+                    self.next_pounce = now + 650;
+                    self.play("watch", now);
+                    return (0., 0.);
+                }
+                let lure = self.lure.unwrap();
                 let reaction = if lure.food() {
                     "eat"
                 } else if dog && lure == Lure::Tennis {
@@ -1073,22 +1241,25 @@ impl Scene {
         if dx.abs() >= min_gap {
             self.direction = if dx > 0. { 1 } else { -1 };
         }
+        let running = self.mouse.as_ref().is_some_and(|m| now >= m.run_at);
         let in_reach = (-1.5..=0.36).contains(&dy);
-        if now >= self.next_pounce && (min_gap..=1.10).contains(&dx.abs()) && in_reach {
+        if !running && now >= self.next_pounce && (min_gap..=1.10).contains(&dx.abs()) && in_reach {
             self.velocity = (0., 0.);
             self.jump_at(now, dx, dy);
             return (0., 0.);
         }
-        // Leave room for the outstretched forepaws when the lure is overhead.
-        let tx = if dx.abs() < min_gap {
+        // Run just behind the mouse with the feet on the same line. When it
+        // stops, use the same approach and paw contact as a stationary toy.
+        let tx = if !running && dx.abs() < min_gap {
             dx - self.direction as f64 * 0.6
         } else {
-            dx.signum() * (dx.abs() - 0.55).max(0.)
+            dx.signum() * (dx.abs() - if running { 0.68 } else { 0.55 }).max(0.)
         };
-        // Keep the feet on the same ground when a jump can cover the height.
         let ty = if in_reach { 0. } else { dy };
         let d = tx.hypot(ty);
-        let (pose, speed) = if d < 0.10 {
+        let (pose, speed) = if self.mouse.is_some() && (running || d > 1.15) {
+            ("run", (d * 4.).min(4.15))
+        } else if d < 0.10 {
             (if dog { "bow" } else { "crawl" }, 0.)
         } else if d < 1.15 {
             if dog { ("walk", 1.30) } else { ("crawl", 0.92) }
@@ -1387,6 +1558,58 @@ impl Scene {
 }
 
 #[test]
+fn mouse_runs_along_the_bottom_and_escapes() {
+    for who in Companion::ALL {
+        for (width, size, ms) in [(5., 192, 16), (12., 160, 33), (26., 128, 20)] {
+            let mut s = Scene::new(who, false);
+            let mut x = width - 0.5;
+            let dt = ms as f64 / 1000.;
+            s.toggle_mouse(0, x, width);
+            assert!(!s.pointer_only());
+            let (mut left, mut right, mut tags) = (false, false, 0);
+            for now in (0..90000).step_by(ms) {
+                s.hover(now, 0.3, -0.7, true, 0);
+                s.typing(now);
+                let room = if s.direction < 0 {
+                    x - 0.5
+                } else {
+                    width - 0.5 - x
+                };
+                x += s.jump_step(now, room);
+                let caught = s.caught.is_some();
+                let ax = s.mouse.as_mut().unwrap().step(now, dt, width, caught);
+                assert!((0.25..=width - 0.25).contains(&ax));
+                left |= ax < width * 0.15;
+                right |= ax > width * 0.85;
+                if s.state != "jump" && (ax < 1. || ax > width - 1.) {
+                    s.direction = if ax < 1. { -1 } else { 1 };
+                }
+                let (mx, my) = s.pursue(now, dt, ax - x, 0.25, size);
+                assert_eq!(my, 0.);
+                x = (x + mx).clamp(0.5, width - 0.5);
+                if !caught && s.caught.is_some() {
+                    tags += 1;
+                    assert_eq!(s.state, "jump");
+                    assert_eq!(s.mouse.as_ref().unwrap().frame(now, true), 7);
+                }
+                if tags >= 2 && left && right {
+                    break;
+                }
+            }
+            assert!(
+                tags >= 2 && left && right,
+                "{who:?} width {width} tags={tags}"
+            );
+            s.toggle_mouse(90000, x, width);
+            assert!(s.mouse.is_none() && !s.chase && s.state == "idle");
+            s.toggle_mouse(90001, x, width);
+            s.start_chase(Lure::Fish, 90002);
+            assert!(s.mouse.is_none() && s.lure == Some(Lure::Fish));
+        }
+    }
+}
+
+#[test]
 fn catches_and_misses() {
     for who in Companion::ALL {
         for (lure, _) in Lure::ALL {
@@ -1624,7 +1847,26 @@ fn check_companions() {
     for who in Companion::ALL.into_iter().skip(1) {
         let sheet = Sheet::load(160, who);
         let mut s = Scene::new(who, false);
-        assert_eq!(sheet.frames.len(), if who.dog() { 24 } else { 20 });
+        assert_eq!(
+            sheet.frames.len(),
+            if who == Companion::Tom { 32 } else { 24 }
+        );
+        if who == Companion::Tom {
+            // The pointer lands on the white glove, including during low catches.
+            for (name, (x, y)) in [
+                ("3", s.raised_paw()),
+                ("18", s.paw_for_height(-1.)),
+                ("19", s.paw_for_height(0.)),
+            ] {
+                let dx = if name == "3" { x } else { -x };
+                let u = (80. + dx * 160.).round() as u32;
+                let v = (80. + y * 160.).round() as u32;
+                assert!(
+                    sheet.frames[name][(u, v)].0.iter().all(|&c| c > 212),
+                    "Tom {name} glove at {u},{v}"
+                );
+            }
+        }
         let mut used = std::collections::HashSet::new();
         for a in s.pet.states.values() {
             for name in &a.frames {

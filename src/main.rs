@@ -1,7 +1,7 @@
 #![windows_subsystem = "windows"]
 
 mod pet;
-use pet::{Companion, Lure, Scene, Sheet};
+use pet::{Companion, Lure, Mouse, Scene, Sheet};
 use serde::{Deserialize, Serialize};
 use std::{
     fs, io,
@@ -179,21 +179,40 @@ fn monitor(p: POINT) -> (RECT, f64) {
     }
 }
 
-fn paint(hwnd: HWND, pos: POINT, frame: &image::RgbaImage, flip: bool) -> io::Result<()> {
-    let size = SIZE {
-        cx: frame.width() as i32,
-        cy: frame.height() as i32,
-    };
+fn bitmap(frame: &image::RgbaImage, flip: bool) -> io::Result<HBITMAP> {
     let info = BITMAPINFO {
         bmiHeader: BITMAPINFOHEADER {
             biSize: size_of::<BITMAPINFOHEADER>() as u32,
-            biWidth: size.cx,
-            biHeight: -size.cy,
+            biWidth: frame.width() as i32,
+            biHeight: -(frame.height() as i32),
             biPlanes: 1,
             biBitCount: 32,
             ..Default::default()
         },
         ..Default::default()
+    };
+    unsafe {
+        let mut ptr = null_mut();
+        let bmp = CreateDIBSection(null_mut(), &info, DIB_RGB_COLORS, &mut ptr, null_mut(), 0);
+        if bmp.is_null() {
+            return Err(io::Error::last_os_error());
+        }
+        // A top-down, 32-bit DIB is tightly packed and has the same dimensions as frame.
+        std::ptr::copy_nonoverlapping(frame.as_ptr(), ptr.cast(), frame.len());
+        if flip {
+            let pixels = std::slice::from_raw_parts_mut(ptr.cast::<u32>(), frame.len() / 4);
+            for row in pixels.chunks_exact_mut(frame.width() as usize) {
+                row.reverse();
+            }
+        }
+        Ok(bmp)
+    }
+}
+
+fn paint(hwnd: HWND, pos: POINT, frame: &image::RgbaImage, flip: bool) -> io::Result<()> {
+    let size = SIZE {
+        cx: frame.width() as i32,
+        cy: frame.height() as i32,
     };
     let blend = BLENDFUNCTION {
         BlendOp: AC_SRC_OVER as u8,
@@ -202,24 +221,12 @@ fn paint(hwnd: HWND, pos: POINT, frame: &image::RgbaImage, flip: bool) -> io::Re
         AlphaFormat: AC_SRC_ALPHA as u8,
     };
     unsafe {
+        let bmp = bitmap(frame, flip)?;
         let dc = CreateCompatibleDC(null_mut());
         if dc.is_null() {
-            return Err(io::Error::last_os_error());
-        }
-        let mut ptr = null_mut();
-        let bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut ptr, null_mut(), 0);
-        if bmp.is_null() {
             let err = io::Error::last_os_error();
-            DeleteDC(dc);
+            DeleteObject(bmp);
             return Err(err);
-        }
-        // A top-down, 32-bit DIB is tightly packed and has the same dimensions as frame.
-        std::ptr::copy_nonoverlapping(frame.as_ptr(), ptr.cast(), frame.len());
-        if flip {
-            let pixels = std::slice::from_raw_parts_mut(ptr.cast::<u32>(), frame.len() / 4);
-            for row in pixels.chunks_exact_mut(size.cx as usize) {
-                row.reverse();
-            }
         }
         let old = SelectObject(dc, bmp);
         let ok = UpdateLayeredWindow(
@@ -271,16 +278,19 @@ fn update_pet_menu(menu: HMENU, scene: &Scene, hidden: bool) {
     unsafe {
         let choices = GetSubMenu(menu, 1);
         for (index, pet) in Companion::ALL.into_iter().enumerate() {
-            let check = if pet == scene.who {
-                MF_CHECKED
-            } else {
-                MF_UNCHECKED
+            // Windows uses the checkmark column for the portrait. Keep the
+            // native checked state and show a separate tick after the breed.
+            let selected = pet == scene.who;
+            let mark = if selected { "✓" } else { "\u{2003}" };
+            let mut text = wide(&format!("{}\t{mark}", pet.label()));
+            let info = MENUITEMINFOW {
+                cbSize: size_of::<MENUITEMINFOW>() as u32,
+                fMask: MIIM_STRING | MIIM_STATE,
+                fState: if selected { MFS_CHECKED } else { MFS_UNCHECKED },
+                dwTypeData: text.as_mut_ptr(),
+                ..Default::default()
             };
-            CheckMenuItem(
-                choices,
-                FIRST_PET as u32 + index as u32,
-                MF_BYCOMMAND | check,
-            );
+            SetMenuItemInfoW(choices, FIRST_PET as u32 + index as u32, 0, &info);
         }
         let label = |id: u32, text: &str, checked| {
             let flags = if checked { MF_CHECKED } else { MF_STRING };
@@ -296,6 +306,15 @@ fn update_pet_menu(menu: HMENU, scene: &Scene, hidden: bool) {
         label(14, if dog { "Play fetch" } else { "Pounce" }, false);
         label(16, if dog { "Give paw" } else { "Groom" }, false);
         label(3, "Pointer only", scene.pointer_only());
+        label(
+            20,
+            if scene.mouse.is_some() {
+                "Stop mouse chase"
+            } else {
+                "Chase mouse"
+            },
+            scene.mouse.is_some(),
+        );
         for (i, &(lure, name)) in Lure::ALL.iter().enumerate() {
             label(FIRST_LURE as u32 + i as u32, name, scene.lure == Some(lure));
         }
@@ -307,7 +326,25 @@ fn update_pet_menu(menu: HMENU, scene: &Scene, hidden: bool) {
     }
 }
 
-fn pet_menu(cfg: &Settings, scene: &Scene, hidden: bool, timer: Option<u64>) -> HMENU {
+// Windows borrows each bitmap until the popup and its submenus are destroyed.
+struct PetMenu {
+    handle: HMENU,
+    portraits: [HBITMAP; Companion::ALL.len()],
+}
+impl Drop for PetMenu {
+    fn drop(&mut self) {
+        unsafe {
+            DestroyMenu(self.handle);
+            for bitmap in self.portraits {
+                if !bitmap.is_null() {
+                    DeleteObject(bitmap);
+                }
+            }
+        }
+    }
+}
+
+fn pet_menu(cfg: &Settings, scene: &Scene, hidden: bool, timer: Option<u64>, side: u32) -> PetMenu {
     unsafe {
         let menu = CreatePopupMenu();
         let pets = CreatePopupMenu();
@@ -329,11 +366,25 @@ fn pet_menu(cfg: &Settings, scene: &Scene, hidden: bool, timer: Option<u64>) -> 
             AppendMenuW(menu, MF_SEPARATOR, 0, null());
         };
         item(menu, 1, "", false);
+        let mut portraits = [null_mut(); Companion::ALL.len()];
         for (i, who) in Companion::ALL.into_iter().enumerate() {
             if who == Companion::Biscuit {
                 AppendMenuW(pets, MF_SEPARATOR, 0, null());
             }
-            item(pets, FIRST_PET as usize + i, who.label(), false);
+            let id = FIRST_PET as u32 + i as u32;
+            item(pets, id as usize, "", false);
+            let icon = who.portrait(side);
+            let Ok(bitmap) = bitmap(&icon, false) else {
+                continue;
+            };
+            portraits[i] = bitmap;
+            let info = MENUITEMINFOW {
+                cbSize: size_of::<MENUITEMINFOW>() as u32,
+                fMask: MIIM_BITMAP,
+                hbmpItem: bitmap,
+                ..Default::default()
+            };
+            SetMenuItemInfoW(pets, id, 0, &info);
         }
         sub(pets, "Choose p&et");
         line();
@@ -362,6 +413,7 @@ fn pet_menu(cfg: &Settings, scene: &Scene, hidden: bool, timer: Option<u64>) -> 
             item(actions, 300 + i, "", false);
         }
         sub(actions, "More &actions");
+        item(menu, 20, "Chase mouse", false);
         update_pet_menu(menu, scene, hidden);
         line();
         for (size, name) in [(128, "Small"), (160, "Medium"), (192, "Large")] {
@@ -402,7 +454,10 @@ fn pet_menu(cfg: &Settings, scene: &Scene, hidden: bool, timer: Option<u64>) -> 
         item(menu, 11, "Bring &here", false);
         item(menu, 12, "How to pla&y", false);
         item(menu, 13, "&Quit", false);
-        menu
+        PetMenu {
+            handle: menu,
+            portraits,
+        }
     }
 }
 
@@ -413,9 +468,11 @@ fn popup(
     scene: &Scene,
     hidden: bool,
     timer: Option<u64>,
-) -> HMENU {
+) -> Option<PetMenu> {
     unsafe {
-        let menu = pet_menu(cfg, scene, hidden, timer);
+        let side = (32. * monitor(p).1).round() as u32;
+        let popup = pet_menu(cfg, scene, hidden, timer, side);
+        let menu = popup.handle;
         let info = MENUINFO {
             cbSize: size_of::<MENUINFO>() as u32,
             fMask: MIM_STYLE | MIM_APPLYTOSUBMENUS,
@@ -431,10 +488,9 @@ fn popup(
         if SetMenuInfo(menu, &info) == 0
             || TrackPopupMenuEx(menu, TPM_RIGHTBUTTON, p.x, p.y, hwnd, &avoid) == 0
         {
-            DestroyMenu(menu);
-            return null_mut();
+            return None;
         }
-        menu
+        Some(popup)
     }
 }
 
@@ -517,7 +573,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
     let mut sheet = Sheet::load((cfg.size as f64 * scale).round() as i32, cfg.pet);
     let mut ball: HWND = null_mut();
     let mut last_toy = None;
-    let mut menu: HMENU = null_mut();
+    let mut menu: Option<PetMenu> = None;
     let mut x = pos.x as f64;
     let mut last_frame = String::new();
     let mut last_flip = false;
@@ -558,12 +614,12 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                     0 => break,
                     _ => {}
                 }
-                if !menu.is_null() {
+                if let Some(popup) = &menu {
                     if msg.message == WM_KEYDOWN && msg.wParam == VK_ESCAPE as usize {
                         EndMenu();
                         continue;
                     }
-                    if let Some(id) = menu_pick(menu, &msg) {
+                    if let Some(id) = menu_pick(popup.handle, &msg) {
                         if (FIRST_PET..=LAST_PET).contains(&id) {
                             InvalidateRect(msg.hwnd, null(), 0);
                         } else {
@@ -591,7 +647,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
             let mut save = false;
             match msg.message {
                 WM_INPUT => {
-                    if cfg.typing && !hidden && menu.is_null() && press.is_none() {
+                    if cfg.typing && !hidden && menu.is_none() && press.is_none() {
                         scene.typing(now);
                     }
                     DispatchMessageW(&msg);
@@ -607,7 +663,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                     SetCapture(hwnd);
                 }
                 WM_RBUTTONUP | MENU => {
-                    if menu.is_null() {
+                    if menu.is_none() {
                         menu = popup(
                             hwnd,
                             cursor,
@@ -622,10 +678,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                     continue;
                 }
                 MENU_CLOSED => {
-                    if !menu.is_null() {
-                        DestroyMenu(menu);
-                        menu = null_mut();
-                    }
+                    menu = None;
                     continue;
                 }
                 WM_COMMAND | TOGGLE if msg.lParam == 0 => {
@@ -641,6 +694,11 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                         break;
                     }
                     if action == 12 {
+                        let mouse = if cfg.pet == Companion::Tom {
+                            "Jerry"
+                        } else {
+                            "Poppy"
+                        };
                         let tips = if cfg.pet.dog() {
                             "Tap a paw to shake. Double-tap the head for a play bow or the belly for a roll. Try Play fetch to throw a tennis ball."
                         } else {
@@ -648,7 +706,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                         };
                         MessageBoxW(
                             hwnd,
-                            wide(&format!("{tips}\n\nChoose Chase cursor and pick a treat or toy. Move the mouse to lead your pet. Pause to let it catch the item, then move away for another round. Click the pet to stop.\n\nHover above your pet for a jump. Hold its head to pet it. Drag to move. Right-click to switch pets. Click the tray icon to hide or show.\n\nTyping reactions use activity only. No key values are read.")).as_ptr(),
+                            wide(&format!("{tips}\n\nChoose Chase mouse to chase {mouse} along the bottom of the screen. Click your pet to stop.\n\nChoose Chase cursor and pick a treat or toy. Move the mouse to lead your pet. Pause to let it catch the item, then move away for another round. Click the pet to stop.\n\nHover above your pet for a jump. Hold its head to pet it. Drag to move. Right-click to switch pets. Click the tray icon to hide or show.\n\nTyping reactions use activity only. No key values are read.")).as_ptr(),
                             wide(cfg.pet.label()).as_ptr(),
                             MB_OK | MB_ICONINFORMATION,
                         );
@@ -669,7 +727,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                     let was_hidden = hidden;
                     if action == 1 {
                         hidden = !hidden;
-                    } else if matches!(action, 2..=6 | 11 | 14 | 16 | 18 | FIRST_PET..=LAST_PET | 300..=307 | FIRST_LURE..=LAST_LURE)
+                    } else if matches!(action, 2..=6 | 11 | 14 | 16 | 18 | 20 | FIRST_PET..=LAST_PET | 300..=307 | FIRST_LURE..=LAST_LURE)
                     {
                         hidden = false;
                     }
@@ -692,8 +750,8 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                                 last_frame.clear();
                                 SetWindowTextW(hwnd, wide(who.label()).as_ptr());
                             }
-                            if !menu.is_null() {
-                                update_pet_menu(menu, &scene, hidden);
+                            if let Some(popup) = &menu {
+                                update_pet_menu(popup.handle, &scene, hidden);
                             }
                         }
                         14 if !cfg.pet.dog() => {
@@ -712,6 +770,14 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                             scene.start_chase(Lure::ALL[(action - FIRST_LURE) as usize].0, now);
                         }
                         19 if scene.chase => scene.cancel(now),
+                        20 => {
+                            let size = sheet.size as f64;
+                            scene.toggle_mouse(
+                                now,
+                                (x - bounds.left as f64) / size + 0.5,
+                                (bounds.right - bounds.left) as f64 / size,
+                            );
+                        }
                         16 => {
                             scene.cancel(now);
                             scene.play(if cfg.pet.dog() { "shake" } else { "idle_groom" }, now);
@@ -879,7 +945,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                 (cursor.y - pos.y) as f64 / size - 0.5,
                 cursor_available
                     && (cfg.hover || scene.pointer_only())
-                    && menu.is_null()
+                    && menu.is_none()
                     && press.is_none(),
                 edge,
             );
@@ -891,6 +957,7 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
             x += scene.jump_step(now, room / size) * size;
             let mut toy_pos = None;
             let mut item = None;
+            let mut mouse_frame = None;
             if let Some((down, origin, t, zone)) = press {
                 let dx = cursor.x - down.x;
                 let dy = cursor.y - down.y;
@@ -919,8 +986,25 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                         _ => scene.tap(zone, now),
                     }
                 }
+            } else if let Some(mouse) = scene.mouse.as_mut() {
+                // Both sprites stand on rcWork.bottom, above the taskbar.
+                // Only the pet's temporary jump offset can lift it off that line.
+                let width = (bounds.right - bounds.left) as f64 / size;
+                let ax = mouse.step(now, dt, width, scene.caught.is_some());
+                let dx = ax - 0.5 - (x - bounds.left as f64) / size;
+                if scene.state != "jump" && (ax < 1. || ax > width - 1.) {
+                    scene.direction = if ax < 1. { -1 } else { 1 };
+                }
+                pos.y = bounds.bottom - sheet.size;
+                x += scene.pursue(now, dt, dx, 0.25, sheet.size).0 * size;
+                let mouse = scene.mouse.as_ref().unwrap();
+                mouse_frame = Some((mouse.frame(now, scene.caught.is_some()), mouse.right));
+                toy_pos = Some(POINT {
+                    x: bounds.left + (ax * size).round() as i32 - sheet.size / 4,
+                    y: bounds.bottom - sheet.size / 2,
+                });
             } else if let Some(lure) = scene.lure {
-                if cursor_available && menu.is_null() {
+                if cursor_available && menu.is_none() {
                     let (cx, cy) = (x + size / 2., pos.y as f64 + size / 2.);
                     // Centre the item on the pointer tip, keeping its radius on screen.
                     let pad = size * 0.16;
@@ -1013,13 +1097,16 @@ fn run(hwnd: HWND, icon: HICON) -> io::Result<()> {
                     scene.cancel(now);
                     notify("Windows could not display the toy.");
                 } else {
-                    let key = (item, scene.laser, sheet.size);
+                    let key = (item, scene.laser, sheet.size, mouse_frame);
                     if last_toy != Some(key) {
-                        let image = match item {
-                            Some((frame, size)) => Lure::image(frame, size),
-                            None => toy(sheet.size, scene.laser),
+                        let image = match (mouse_frame, item) {
+                            (Some((frame, _)), _) => {
+                                Mouse::image(cfg.pet, frame, sheet.size as u32 / 2)
+                            }
+                            (_, Some((frame, size))) => Lure::image(frame, size),
+                            _ => toy(sheet.size, scene.laser),
                         };
-                        paint(ball, p, &image, false)?;
+                        paint(ball, p, &image, mouse_frame.is_some_and(|(_, right)| right))?;
                         last_toy = Some(key);
                     }
                     SetWindowPos(
@@ -1242,7 +1329,8 @@ fn hidden_window_renders() {
         assert_eq!(cfg.pet, Companion::Mochi);
         assert!(cfg.hover);
         cfg.hover = false;
-        let menu = pet_menu(&cfg, &Scene::new(cfg.pet, false), false, None);
+        let popup = pet_menu(&cfg, &Scene::new(cfg.pet, false), false, None, 40);
+        let menu = popup.handle;
         let choices = GetSubMenu(menu, 1);
         assert_eq!(GetMenuItemCount(choices), Companion::ALL.len() as i32 + 1);
         let chase = GetSubMenu(menu, 6);
@@ -1254,6 +1342,20 @@ fn hidden_window_renders() {
                 let state = GetMenuState(chase, id as u32, MF_BYCOMMAND);
                 assert_ne!(state, u32::MAX);
                 assert_eq!(state & MF_CHECKED != 0, id == FIRST_LURE + i as i32);
+            }
+        }
+        let mut race = Scene::new(cfg.pet, false);
+        race.toggle_mouse(0, 2., 8.);
+        update_pet_menu(menu, &race, false);
+        assert_eq!(
+            GetMenuState(menu, 20, MF_BYCOMMAND) & MF_CHECKED,
+            MF_CHECKED
+        );
+        for who in [Companion::Pip, Companion::Tom] {
+            for i in 0..8 {
+                let sprite = Mouse::image(who, i, 80);
+                assert!(sprite.pixels().filter(|p| p[3] > 180).count() > 420);
+                paint(hwnd, POINT::default(), &sprite, i % 2 == 1).unwrap();
             }
         }
         for i in 0..9 {
@@ -1274,10 +1376,27 @@ fn hidden_window_renders() {
             let mut scene = Scene::new(pet, cfg.lively);
             update_pet_menu(menu, &scene, false);
             assert_eq!(GetSubMenu(menu, 1), choices);
+            let mut info = MENUITEMINFOW {
+                cbSize: size_of::<MENUITEMINFOW>() as u32,
+                fMask: MIIM_BITMAP,
+                ..Default::default()
+            };
+            assert_ne!(
+                GetMenuItemInfoW(choices, FIRST_PET as u32 + index as u32, 0, &mut info),
+                0
+            );
+            assert!(!info.hbmpItem.is_null());
+            assert_eq!(info.hbmpItem, popup.portraits[index]);
             for id in FIRST_PET..=LAST_PET {
                 let state = GetMenuState(choices, id as u32, MF_BYCOMMAND);
                 assert_ne!(state, u32::MAX);
-                assert_eq!(state & MF_CHECKED != 0, id == FIRST_PET + index as i32);
+                let selected = id == FIRST_PET + index as i32;
+                assert_eq!(state & MF_CHECKED != 0, selected);
+                let mut text = [0; 64];
+                let n = GetMenuStringW(choices, id as u32, text.as_mut_ptr(), 64, MF_BYCOMMAND);
+                let text = String::from_utf16_lossy(&text[..n as usize]);
+                assert!(text.starts_with(Companion::ALL[(id - FIRST_PET) as usize].label()));
+                assert_eq!(text.ends_with('✓'), selected);
             }
             let mut label = [0u16; 32];
             assert_ne!(GetMenuState(menu, 18, MF_BYCOMMAND), u32::MAX);
@@ -1335,7 +1454,7 @@ fn hidden_window_renders() {
                 }
             }
         }
-        DestroyMenu(menu);
+        drop(popup);
         for laser in [true, false] {
             paint(hwnd, POINT::default(), &toy(128, laser), false).unwrap();
         }

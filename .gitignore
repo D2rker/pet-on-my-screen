@@ -1,7 +1,12 @@
 # Cargo builds and root-level Windows releases. Keep Cargo.lock for this app.
 /target/
+/dist/
 /*.exe
+/*.msi
+/*.msix
 /*.zip
+/*.obj
+/*.res
 *.pdb
 *.ilk
 *.dmp
@@ -28,7 +33,10 @@
 *.log
 *.tmp
 *.rs.bk
+*.bak
+*~
 *.swp
+*.swo
 Thumbs.db
 Desktop.ini
 .DS_Store

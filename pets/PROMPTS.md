@@ -1,6 +1,28 @@
-# Artwork for Mochi 0.5.0
+# Artwork for Mochi 0.7.1
 
-The three motion sheets below were made with built-in ImageGen using a reference grid of the existing pets. Rust aligns each pose to the same ground line and mirrors it for rightward movement.
+## Tom and Jerry
+
+[Tom](tom.png) has 32 hand-drawn poses in a four-column sheet. Rows six and seven form an eight-frame run cycle. The final row contains his seated expressions and the pose he uses when you drag him. [Jerry](jerry.png) has eight, with four running poses above the four reactions. Both sheets were rendered from vector paths drawn in code using the supplied character reference. Tom’s [picker portrait](../docs/pets/tom.png) uses his first pose.
+
+## Other companions and toys
+
+The remaining additional sprites were created with built-in ImageGen. The cat and dog motion sheets use the existing pets as visual references. Rust aligns their paws to the ground and mirrors the frames for rightward movement.
+
+## poppy.png
+
+Create a professional transparent PNG animation sprite sheet for a Rust desktop pet. Landscape aspect ratio 2:1. Exactly EIGHT separate isolated full-body depictions of ONE original, natural quadruped field mouse, arranged as a clean strict 4-column by 2-row grid of equal square cells. Each mouse facing LEFT in side view in every single cell, nose on left, long pink tail trailing to the right. Charming fluffy pearl-white mouse with cool charcoal-gray patches over its ears and back, a white face, shiny small black bead eye, little coral pink nose, large round pink inner ears, tiny pale pink paws, and a tiny bright turquoise neckerchief. Identical markings, proportions, painted fur and blue-green neckerchief across all frames. Cute small natural animal, high quality softly shaded storybook digital illustration, dimensional and readable at tiny desktop size. No existing character. Silhouette fully inside each tile with breathing room and absolutely no overlap. Align the feet to the same baseline in every cell, retain consistent scale.
+Top row left to right: four sequential distinct phases of a quick running stride on four feet, (1) body stretched, forelegs reaching out ahead, rear legs extended back, (2) front paws make contact, rump lifted, hind legs swing towards front, (3) paws tucked close together on ground, body gathered in an arch, (4) hind feet pushing back, front paws come up to bound. Vary tail curve naturally.
+Bottom row left to right: (1) standing still on four feet alert nose up, (2) diving forward in a long escape leap legs stretched out, (3) braking in a crouch, (4) curled into a small sleepy bundle with eyes shut, unharmed, tail curled around body.
+All eight full side views with full tail and feet visible, each centred in its own cell. Empty transparent alpha background. No floor, no shadows, no lines between cells, no border, no text or markers.
+
+## cats-run.png
+
+Use this reference grid only for the four household kittens in columns 2,3,4,5. Create a new TRANSPARENT PNG square atlas of exactly 16 separate sprites in a strict four column by four row grid of equal square tiles. No text, no labels, no lines or borders. ONE running kitten in each cell. Match the reference's detailed softly shaded fur, head sizes, markings, expressive faces and natural kitten anatomy. Strict side view facing to the LEFT for all sixteen sprites. Their eyes are open focused on a target to their left. All four feet visible in the gallop, fluffy tail carried behind to right. Each kitten centered inside its own square cell; preserve empty transparent space on all four sides. Consistent head and body size across all 4 poses of each kitten. No shadow, no floor, no bowls, absolutely no props.
+ROW 1: Ginger the short-haired orange striped tabby with a cream chin (reference kitten 2).
+ROW 2: Luna the slate blue-gray plush British shorthair with golden eyes (reference kitten 3).
+ROW 3: Pip, black and white tuxedo kitten with white chin, white bib, white socks, green eyes (reference kitten 4).
+ROW 4: Peaches, white calico with orange and black patches (reference kitten 5).
+Each row contains the SAME kitten in four DISTINCT successive frames of a fast gallop. COLUMN 1: Airborne full stretch, both forelegs reaching FAR FORWARD to the left and hind legs streaming backward right, long low horizontal athletic silhouette. COLUMN 2: landing on extended front paws, forelegs planted down, weight forward, back feet swung forward under the belly, rump still high. COLUMN 3: compact spring position, strongly arched back, hind legs tucked far under the body, front paws off ground tucked under chest, bunched silhouette. COLUMN 4: pushing off with back paws, spine straightening, head and front chest lifting, front paws extend out in front of the head as the back legs push down. Exactly 4 poses in each row and every single pose a full-body, entire tail in bounds, feline running action facing LEFT. Straight clean transparent alpha.
 
 ## dogs-leap.png
 
