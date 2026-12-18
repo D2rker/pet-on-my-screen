@@ -1,0 +1,125 @@
+source,utf16_index,text_with_substitutions
+DesktopCat_0.5.0_x64-setup.exe,396,placeholder\DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,729,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall
+DesktopCat_0.5.0_x64-setup.exe,781,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\$var1
+DesktopCat_0.5.0_x64-setup.exe,848,Publisher
+DesktopCat_0.5.0_x64-setup.exe,863,DesktopCatdesktopcat
+DesktopCat_0.5.0_x64-setup.exe,884,UninstallString
+DesktopCat_0.5.0_x64-setup.exe,908,Software\Microsoft\Windows\CurrentVersion\Uninstall\DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,974,DisplayVersion
+DesktopCat_0.5.0_x64-setup.exe,1221,Software\desktopcat\DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,1280,$INSTDIR\desk_pet.exe
+DesktopCat_0.5.0_x64-setup.exe,2201,$LOCALAPPDATA\DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,2227,WebView2
+DesktopCat_0.5.0_x64-setup.exe,2236,SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}
+DesktopCat_0.5.0_x64-setup.exe,2328,SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}
+DesktopCat_0.5.0_x64-setup.exe,2405,$TEMP\MicrosoftEdgeWebview2Setup.exe
+DesktopCat_0.5.0_x64-setup.exe,2453,https://go.microsoft.com/fwlink/p/?LinkId=2124703
+DesktopCat_0.5.0_x64-setup.exe,2512,$var6 /silent /install
+DesktopCat_0.5.0_x64-setup.exe,2748,_up_\THIRD_PARTY_NOTICES.md
+DesktopCat_0.5.0_x64-setup.exe,2776,Software\Classes\.desktopcat
+DesktopCat_0.5.0_x64-setup.exe,2805,DesktopCat Character_backup
+DesktopCat_0.5.0_x64-setup.exe,2833,DesktopCat Character
+DesktopCat_0.5.0_x64-setup.exe,2854,Software\Classes\DesktopCat Character
+DesktopCat_0.5.0_x64-setup.exe,2892,DesktopCat character package
+DesktopCat_0.5.0_x64-setup.exe,2921,Software\Classes\DesktopCat Character\DefaultIcon
+DesktopCat_0.5.0_x64-setup.exe,2971,"$INSTDIR\desk_pet.exe,0"
+DesktopCat_0.5.0_x64-setup.exe,2989,Software\Classes\DesktopCat Character\shell
+DesktopCat_0.5.0_x64-setup.exe,3038,Software\Classes\DesktopCat Character\shell\open
+DesktopCat_0.5.0_x64-setup.exe,3087,Open with DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,3108,Software\Classes\DesktopCat Character\shell\open\command
+DesktopCat_0.5.0_x64-setup.exe,3165,"$INSTDIR\desk_pet.exe ""%1"""
+DesktopCat_0.5.0_x64-setup.exe,3186,Software\Classes\desktopcat
+DesktopCat_0.5.0_x64-setup.exe,3214,URL Protocol
+DesktopCat_0.5.0_x64-setup.exe,3227,URL:com.desktopcat.desktopcat protocol
+DesktopCat_0.5.0_x64-setup.exe,3266,Software\Classes\desktopcat\DefaultIcon
+DesktopCat_0.5.0_x64-setup.exe,3306,"""$INSTDIR\desk_pet.exe"",0"
+DesktopCat_0.5.0_x64-setup.exe,3326,Software\Classes\desktopcat\shell\open\command
+DesktopCat_0.5.0_x64-setup.exe,3373,"""$INSTDIR\desk_pet.exe"" ""%1"""
+DesktopCat_0.5.0_x64-setup.exe,3396,$INSTDIR\uninstall.exe
+DesktopCat_0.5.0_x64-setup.exe,3413,$INSTDIR\$INSTDIR\uninstall.exe
+DesktopCat_0.5.0_x64-setup.exe,3469,"""$INSTDIR\desk_pet.exe"""
+DesktopCat_0.5.0_x64-setup.exe,3487,InstallLocation
+DesktopCat_0.5.0_x64-setup.exe,3508,"""$INSTDIR\uninstall.exe"""
+DesktopCat_0.5.0_x64-setup.exe,3545,/M=uninstall.exe /S=0K /G=0
+DesktopCat_0.5.0_x64-setup.exe,3936,"$var1->5(w,i)i(""$SMPROGRAMS\$var63\DesktopCat.lnk"", 0)"
+DesktopCat_0.5.0_x64-setup.exe,4101,"$var1->5(w,i)i(""$SMPROGRAMS\$var63\DesktopCat.lnk"", 2)"
+DesktopCat_0.5.0_x64-setup.exe,4140,"$var0->20(t)i(w ""$INSTDIR\desk_pet.exe"")"
+DesktopCat_0.5.0_x64-setup.exe,4172,"$var1->6(w,i)i(""$SMPROGRAMS\$var63\DesktopCat.lnk"",1)"
+DesktopCat_0.5.0_x64-setup.exe,4210,"$var1->5(w,i)i(""$SMPROGRAMS\DesktopCat.lnk"", 0)"
+DesktopCat_0.5.0_x64-setup.exe,4246,"$var1->5(w,i)i(""$SMPROGRAMS\DesktopCat.lnk"", 2)"
+DesktopCat_0.5.0_x64-setup.exe,4282,"$var1->6(w,i)i(""$SMPROGRAMS\DesktopCat.lnk"",1)"
+DesktopCat_0.5.0_x64-setup.exe,4320,$SMPROGRAMS\DesktopCat.lnk
+DesktopCat_0.5.0_x64-setup.exe,4397,"Oleaut32::SysAllocString(w ""com.desktopcat.desktopcat"") i.r3"
+DesktopCat_0.5.0_x64-setup.exe,4613,"$var1->5(w,i)i(""$DESKTOP\DesktopCat.lnk"", 0)"
+DesktopCat_0.5.0_x64-setup.exe,4649,"$var1->5(w,i)i(""$DESKTOP\DesktopCat.lnk"", 2)"
+DesktopCat_0.5.0_x64-setup.exe,4685,"$var1->6(w,i)i(""$DESKTOP\DesktopCat.lnk"",1)"
+DesktopCat_0.5.0_x64-setup.exe,4720,$DESKTOP\DesktopCat.lnk
+DesktopCat_0.5.0_x64-setup.exe,5048,Created uninstaller: 
+DesktopCat_0.5.0_x64-setup.exe,6120,DesktopCat 0.5.0 已经安装了。选择你想要执行的操作后点击下一步以继续。
+DesktopCat_0.5.0_x64-setup.exe,6164,DesktopCat 0.5.0 is already installed. Select the operation you want to perform and click Next to continue.
+DesktopCat_0.5.0_x64-setup.exe,6307,卸载 DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,6321,Uninstall DesktopCat
+DesktopCat_0.5.0_x64-setup.exe,6418,系统中已存在版本为 $var14 的 DesktopCat。推荐先卸载当前版本后再进行安装。选择你想要执行的操作后点击下一步以继续。
+DesktopCat_0.5.0_x64-setup.exe,6481,An $var14 version of DesktopCat is installed on your system. It's recommended that you uninstall the current version before installing. Select the operation you want to perform and click Next to continue.
+DesktopCat_0.5.0_x64-setup.exe,6688,Uninstall before installing
+DesktopCat_0.5.0_x64-setup.exe,6721,Do not uninstall
+DesktopCat_0.5.0_x64-setup.exe,6738,选择你想要安装 DesktopCat 的方式。
+DesktopCat_0.5.0_x64-setup.exe,6762,Choose how you want to install DesktopCat.
+DesktopCat_0.5.0_x64-setup.exe,6805,有一个更新版本的 DesktopCat 已经安装了！不推荐你安装旧的版本。如果你真的想要安装这个旧的版本，推荐先卸载当前版本。选择你想要执行的操作后点击下一步以继续。
+DesktopCat_0.5.0_x64-setup.exe,6889,"A newer version of DesktopCat is already installed! It is not recommended that you install an older version. If you really want to install this older version, it's better to uninstall the current version first. Select the operation you want to perform and click Next to continue."
+DesktopCat_0.5.0_x64-setup.exe,7175,Unable to uninstall!
+DesktopCat_0.5.0_x64-setup.exe,8234,正在下载 WebView2 引导程序...
+DesktopCat_0.5.0_x64-setup.exe,8256,Downloading WebView2 bootstrapper...
+DesktopCat_0.5.0_x64-setup.exe,8293,WebView2 引导程序下载成功
+DesktopCat_0.5.0_x64-setup.exe,8311,WebView2 bootstrapper downloaded successfully
+DesktopCat_0.5.0_x64-setup.exe,8357,错误：无法下载 WebView2 - $var0
+DesktopCat_0.5.0_x64-setup.exe,8379,Error: Downloading WebView2 Failed - $var0
+DesktopCat_0.5.0_x64-setup.exe,8419,无法安装 WebView2！没有它，此应用就无法运行。尝试重启安装程序。
+DesktopCat_0.5.0_x64-setup.exe,8456,Failed to install WebView2! The app can't run without it. Try restarting the installer.
+DesktopCat_0.5.0_x64-setup.exe,8544,正在安装 WebView2...
+DesktopCat_0.5.0_x64-setup.exe,8561,Installing WebView2...
+DesktopCat_0.5.0_x64-setup.exe,8584,成功安装 WebView2
+DesktopCat_0.5.0_x64-setup.exe,8598,WebView2 installed successfully
+DesktopCat_0.5.0_x64-setup.exe,8630,错误：安装 WebView2 时失败，错误代码：$var1
+DesktopCat_0.5.0_x64-setup.exe,8657,Error: Installing WebView2 failed with exit code $var1
+uninstall.exe,634,Software\desktopcat\DesktopCat
+uninstall.exe,820,Uninstall
+uninstall.exe,1002,desk_pet.exe
+uninstall.exe,1202,$INSTDIR\desk_pet.exe
+uninstall.exe,1218,$INSTDIR\_up_\THIRD_PARTY_NOTICES.md
+uninstall.exe,1249,Software\Classes\.desktopcat
+uninstall.exe,1278,DesktopCat Character_backup
+uninstall.exe,1306,Software\Classes\DesktopCat Character
+uninstall.exe,1344,Software\Classes\desktopcat\shell\open\command
+uninstall.exe,1394,"""$INSTDIR\desk_pet.exe"" ""%1"""
+uninstall.exe,1417,Software\Classes\desktopcat
+uninstall.exe,1445,$INSTDIR\uninstall.exe
+uninstall.exe,1597,"$var1->10(w)i(""com.desktopcat.desktopcat"")"
+uninstall.exe,1770,"$var1->3(w)i(""com.desktopcat.desktopcat"")i.r0"
+uninstall.exe,2006,"$var1->5(w,i)i(""$SMPROGRAMS\$var63\DesktopCat.lnk"", 0)"
+uninstall.exe,2232,$SMPROGRAMS\$var63\DesktopCat.lnk
+uninstall.exe,2369,"$var1->5(w,i)i(""$SMPROGRAMS\DesktopCat.lnk"", 0)"
+uninstall.exe,2405,$SMPROGRAMS\DesktopCat.lnk
+uninstall.exe,2423,"$var1->5(w,i)i(""$DESKTOP\DesktopCat.lnk"", 0)"
+uninstall.exe,2459,$DESKTOP\DesktopCat.lnk
+uninstall.exe,2477,Software\Microsoft\Windows\CurrentVersion\Uninstall\DesktopCat
+uninstall.exe,2543,Software\desktopcat
+uninstall.exe,2563,$APPDATA\com.desktopcat.desktopcat
+uninstall.exe,2592,$LOCALAPPDATA\com.desktopcat.desktopcat
+uninstall.exe,2695,$TEMP\Un.exe
+uninstall.exe,2705,"""$TEMP\Un.exe"" $var0 _?=$INSTDIR\"
+uninstall.exe,2778,<lang:2> Uninstall
+uninstall.exe,2978,Created uninstaller: 
+uninstall.exe,3669,Delete the application data
+uninstall.exe,3703,Uninstall <lang:65>
+uninstall.exe,3762,Uninstalling
+uninstall.exe,3788,Please wait while <lang:65> is being uninstalled.
+uninstall.exe,3836,Uninstallation Complete
+uninstall.exe,3872,Uninstall was completed successfully.
+uninstall.exe,3915,Uninstallation Aborted
+uninstall.exe,3950,Uninstall was not completed successfully.
+uninstall.exe,4331,<lang:65> will be uninstalled from the following folder. $var30
+uninstall.exe,4391,Uninstalling from:
+uninstall.exe,4435,&Uninstall
+uninstall.exe,4463,Click Uninstall to start the uninstallation.

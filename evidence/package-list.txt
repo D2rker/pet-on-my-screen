@@ -1,0 +1,32 @@
+﻿
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+
+Scanning the drive for archives:
+1 file, 24978291 bytes (24 MiB)
+
+Listing archive: C:\Users\aspire\Downloads\DesktopCat_0.5.0_x64-setup.exe
+
+--
+Path = C:\Users\aspire\Downloads\DesktopCat_0.5.0_x64-setup.exe
+Type = Nsis
+Physical Size = 24978291
+Method = LZMA:23
+Solid = +
+Headers Size = 79832
+Embedded Stub Size = 54272
+SubType = NSIS-3 Unicode
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+                    .....        12288     24924015  $PLUGINSDIR\System.dll
+2026-12-15 03:45:10 .....        26494               $PLUGINSDIR\modern-wizard.bmp
+                    .....         9728               $PLUGINSDIR\nsDialogs.dll
+                    .....        34304               $PLUGINSDIR\nsis_tauri_utils.dll
+                    .....         7680               $PLUGINSDIR\StartMenu.dll
+                    .....         5632               $PLUGINSDIR\LangDLL.dll
+                    .....        15360               $PLUGINSDIR\NSISdl.dll
+2026-12-15 03:45:10 .....     36850176               desk_pet.exe
+2026-12-15 03:40:34 ....A         2714               _up_\THIRD_PARTY_NOTICES.md
+                    .....                            uninstall.exe
+------------------- ----- ------------ ------------  ------------------------
+2026-12-15 03:45:10           36964376     24924015  10 files

@@ -1,0 +1,34 @@
+# Cargo builds and root-level Windows releases. Keep Cargo.lock for this app.
+/target/
+/*.exe
+/*.zip
+*.pdb
+*.ilk
+*.dmp
+
+# Extracted binaries and archived builds
+/evidence/package/
+/evidence/pe/
+/evidence/v[0-9]*/
+
+# Recovered web bundles. Rust embeds recovered/icon.png and recovered/pets/.
+/readable/
+/recovered/assets/
+/recovered/index.html
+
+# Local IDE state. Keep shared VS Code tasks and launch configurations.
+/.vs/
+/.idea/
+/.vscode/*
+!/.vscode/extensions.json
+!/.vscode/launch.json
+!/.vscode/tasks.json
+
+# Logs, temporary files and OS metadata
+*.log
+*.tmp
+*.rs.bk
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,226 @@
+
+Dump of file C:\Users\aspire\Downloads\DesktopCat_0.5.0_x64-setup.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    ADVAPI32.dll
+                408000 Import Address Table
+                40859C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  1E2 RegEnumValueW
+                  1E0 RegEnumKeyW
+                  1F8 RegQueryValueExW
+                  205 RegSetValueExW
+                  1CB RegCloseKey
+                  1D9 RegDeleteValueW
+                  1D7 RegDeleteKeyW
+                   1C AdjustTokenPrivileges
+                  150 LookupPrivilegeValueW
+                  1AC OpenProcessToken
+                  1ED RegOpenKeyExW
+                  1D2 RegCreateKeyExW
+
+    SHELL32.dll
+                408174 Import Address Table
+                408710 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   BD SHGetPathFromIDListW
+                   7A SHBrowseForFolderW
+                   AD SHGetFileInfoW
+                   9B SHFileOperationW
+                  10A ShellExecuteExW
+
+    ole32.dll
+                408290 Import Address Table
+                40882C Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   10 CoCreateInstance
+                  105 OleUninitialize
+                   EE OleInitialize
+                   C6 IIDFromString
+                   65 CoTaskMemFree
+
+    COMCTL32.dll
+                408034 Import Address Table
+                4085D0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                   38 ImageList_Destroy
+                      Ordinal    17
+                   34 ImageList_AddMasked
+                   37 ImageList_Create
+
+    USER32.dll
+                40818C Import Address Table
+                408728 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  1E3 MessageBoxIndirectW
+                  114 GetDlgItemTextW
+                  254 SetDlgItemTextW
+                   5E CreatePopupMenu
+                    9 AppendMenuW
+                  2A4 TrackPopupMenu
+                  1F6 OpenClipboard
+                   C1 EmptyClipboard
+                  24A SetClipboardData
+                   42 CloseClipboard
+                  1B1 IsWindowVisible
+                   1C CallWindowProcW
+                  13C GetMessagePos
+                   38 CheckDlgButton
+                  1BD LoadCursorW
+                  24D SetCursor
+                  15A GetSysColor
+                  283 SetWindowPos
+                  16F GetWindowLongW
+                  1AE IsWindowEnabled
+                  248 SetClassLongW
+                  15C GetSystemMenu
+                   C2 EnableMenuItem
+                  174 GetWindowRect
+                  231 ScreenToClient
+                   C6 EndDialog
+                  219 RegisterClassW
+                  29A SystemParametersInfoW
+                   2F CharPrevW
+                   F9 GetClassInfoW
+                   9F DialogBoxParamW
+                   2C CharNextW
+                   E1 ExitWindowsEx
+                   99 DestroyWindow
+                   56 CreateDialogParamW
+                  27A SetTimer
+                  287 SetWindowTextW
+                  204 PostQuitMessage
+                  257 SetForegroundWindow
+                  292 ShowWindow
+                  2D8 wsprintfW
+                  23F SendMessageTimeoutW
+                   E5 FindWindowExW
+                  1AD IsWindow
+                  111 GetDlgItem
+                  281 SetWindowLongW
+                  1C1 LoadImageW
+                  10C GetDC
+                  22A ReleaseDC
+                   C4 EnableWindow
+                  193 InvalidateRect
+                  240 SendMessageW
+                   8F DefWindowProcW
+                    D BeginPaint
+                   FF GetClientRect
+                   E2 FillRect
+                   BF DrawTextW
+                   C8 EndPaint
+                   2A CharNextA
+                  2D7 wsprintfA
+                   A2 DispatchMessageW
+                   61 CreateWindowExW
+                  201 PeekMessageW
+                  15D GetSystemMetrics
+
+    GDI32.dll
+                408048 Import Address Table
+                4085E4 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  16B GetDeviceCaps
+                  215 SetBkColor
+                  20E SelectObject
+                   8F DeleteObject
+                   29 CreateBrushIndirect
+                   3D CreateFontIndirectW
+                  216 SetBkMode
+                  23C SetTextColor
+
+    KERNEL32.dll
+                40806C Import Address Table
+                408608 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                  2C5 RemoveDirectoryW
+                  3C3 lstrcmpiA
+                  1D4 GetTempFileNameW
+                   69 CreateProcessW
+                   4E CreateDirectoryW
+                   6F CreateThread
+                  203 GlobalLock
+                  20A GlobalUnlock
+                  150 GetDiskFreeSpaceW
+                  394 WideCharToMultiByte
+                  3CA lstrcpynW
+                  3CD lstrlenW
+                  315 SetErrorMode
+                  1EA GetVersionExW
+                  111 GetCommandLineW
+                  1D6 GetTempPathW
+                  1F4 GetWindowsDirectoryW
+                  314 SetEnvironmentVariableW
+                   46 CopyFileW
+                  3A4 WriteFile
+                  142 GetCurrentProcess
+                  17E GetModuleFileNameW
+                  171 GetLastError
+                  163 GetFileSize
+                   56 CreateFileW
+                  1DF GetTickCount
+                  356 Sleep
+                  31A SetFileAttributesW
+                  161 GetFileAttributesW
+                  30B SetCurrentDirectoryW
+                  271 MoveFileW
+                  16A GetFullPathNameW
+                  1B6 GetShortPathNameW
+                  2DC SearchPathW
+                   39 CompareFileTime
+                  31F SetFileTime
+                   34 CloseHandle
+                  3C4 lstrcmpiW
+                  3C1 lstrcmpW
+                   BD ExpandEnvironmentStringsW
+                  1FF GlobalFree
+                  1F8 GlobalAlloc
+                  182 GetModuleHandleW
+                  254 LoadLibraryExW
+                   F8 FreeLibrary
+                  3AA WritePrivateProfileStringW
+                  19D GetPrivateProfileStringW
+                  3CC lstrlenA
+                  275 MultiByteToWideChar
+                  2B5 ReadFile
+                  31B SetFilePointer
+                   CE FindClose
+                   DD FindNextFileW
+                   D5 FindFirstFileW
+                   84 DeleteFileW
+                  274 MulDiv
+                  3C6 lstrcpyA
+                  270 MoveFileExW
+                  3BE lstrcatW
+                  1C2 GetSystemDirectoryW
+                  1A0 GetProcAddress
+                  17F GetModuleHandleA
+                  15A GetExitCodeProcess
+                  390 WaitForSingleObject
+                   B9 ExitProcess
+
+  Summary
+
+       20000 .data
+       2E000 .ndata
+        2000 .rdata
+        5000 .rsrc
+        7000 .text

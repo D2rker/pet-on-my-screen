@@ -1,0 +1,10 @@
+resource,file_offset,stored_bytes,decoded_bytes,sha256
+/pets/cat-demo/runtime/atlas.json,0xaa6189,899,48005,006ed91c2d01ff1f5974e923f7bb5361b6ba63fb98ac9ffabeabf29a45e523c4
+/assets/index-BC6UTIbd.js,0xaa6525,423999,1924492,d0d6b2cd0a1f96fa6a0ef320b5e6ca3f3d18aa8aea3c3375d23b7a22d9fa77ee
+/assets/index-DMxHgxVi.js,0xb0dd7d,430,1430,c8ae39cf6969931a45fa7e340bea681d1054c1aa3b9b4b7badefa5282a983b7a
+/pets/cat-demo/runtime/atlas.png,0xb0df4b,20787897,20839974,c448665b617f49c892c3644a57b5cb1d8ff5caa3c51d08c7b71373076d654e08
+/assets/index-BOMbZNC8.js,0x1ee121d,133,264,ba5a0ffff623402d5a62333c7885acb9a9dae861570bb6b20e391c97c5c35815
+/assets/index-CaOJNSwT.js,0x1ee12bb,4621,15218,5f14a4941d5b9993192cff7fdc61beb9d918fadf1943c20e299751cf752a85a6
+/pets/cat-demo/runtime/pet.json,0x1ee24e7,1082,7419,ca9fc4da28cea45c1b4a0d810de9cbf7740f18419317c3c97229465da1180002
+/assets/styles-D2wHtcHV.css,0x1ee293c,25792,201379,6632057ce265ca9d92eb10831e531028200f6653925016f0b43cdf1deec17c7d
+/index.html,0x1ee8e07,338,754,8c414af5d2823ce63d677f281a9c9a1c769f7e5bf8180fb423bd3add48b469c0

@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "id": "mochi-ragdoll",
+  "name": "Mochi",
+  "author": "DesktopCat",
+  "license": "proprietary",
+  "assets": {
+    "atlas": "atlas.png",
+    "atlasJson": "atlas.json"
+  },
+  "frame": {
+    "width": 512,
+    "height": 512
+  },
+  "display": {
+    "defaultVisibleHeight": 160,
+    "sizePresets": {
+      "S": 128,
+      "M": 160,
+      "L": 192
+    },
+    "contentBox": {
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 512
+    },
+    "anchor": {
+      "x": 256,
+      "y": 496
+    },
+    "hitbox": {
+      "x": 40,
+      "y": 40,
+      "width": 432,
+      "height": 456
+    },
+    "interactionZones": [
+      {
+        "id": "tail",
+        "shape": "ellipse",
+        "x": 42,
+        "y": 340,
+        "width": 128,
+        "height": 136
+      },
+      {
+        "id": "head",
+        "shape": "ellipse",
+        "x": 148,
+        "y": 46,
+        "width": 216,
+        "height": 148
+      },
+      {
+        "id": "legs",
+        "shape": "ellipse",
+        "x": 174,
+        "y": 342,
+        "width": 164,
+        "height": 100
+      },
+      {
+        "id": "flank_left",
+        "shape": "rect",
+        "x": 40,
+        "y": 196,
+        "width": 158,
+        "height": 128
+      },
+      {
+        "id": "flank_right",
+        "shape": "rect",
+        "x": 314,
+        "y": 196,
+        "width": 158,
+        "height": 128
+      },
+      {
+        "id": "body",
+        "shape": "rect",
+        "x": 198,
+        "y": 196,
+        "width": 116,
+        "height": 128
+      }
+    ]
+  },
+  "states": {
+    "idle": {
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "idle_3"
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "idle_blink": {
+      "frames": [
+        "idle_blink_0",
+        "idle_blink_1"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "type": {
+      "frames": [
+        "type_0",
+        "type_1",
+        "type_2",
+        "type_3"
+      ],
+      "fps": 8,
+      "loop": true,
+      "priority": 2
+    },
+    "walk": {
+      "frames": [
+        "walk_0",
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "walk_4",
+        "walk_5",
+        "walk_6",
+        "walk_7"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "sleep_enter": {
+      "frames": [
+        "sleep_enter_0",
+        "sleep_enter_1",
+        "sleep_enter_2"
+      ],
+      "fps": 5,
+      "loop": false
+    },
+    "sleep": {
+      "frames": [
+        "sleep_0",
+        "sleep_1",
+        "sleep_2",
+        "sleep_3"
+      ],
+      "fps": 2,
+      "loop": true
+    },
+    "wake": {
+      "frames": [
+        "wake_0",
+        "wake_1",
+        "wake_2"
+      ],
+      "fps": 5,
+      "loop": false
+    },
+    "drag": {
+      "frames": [
+        "drag_0",
+        "drag_1"
+      ],
+      "fps": 3,
+      "loop": false,
+      "priority": 10
+    },
+    "fall": {
+      "frames": [
+        "fall_0",
+        "fall_1",
+        "fall_2"
+      ],
+      "fps": 8,
+      "loop": false,
+      "priority": 10
+    },
+    "land": {
+      "frames": [
+        "land_0",
+        "land_1",
+        "land_2"
+      ],
+      "fps": 9,
+      "loop": false,
+      "priority": 10
+    },
+    "idle_look": {
+      "frames": [
+        "idle_look_0",
+        "idle_look_1",
+        "idle_look_2"
+      ],
+      "fps": 4,
+      "loop": false,
+      "cooldownMs": 20000,
+      "weight": 1
+    },
+    "idle_groom": {
+      "frames": [
+        "idle_groom_0",
+        "idle_groom_1",
+        "idle_groom_2",
+        "idle_groom_3"
+      ],
+      "fps": 5,
+      "loop": false,
+      "cooldownMs": 45000,
+      "weight": 1
+    },
+    "annoyed": {
+      "frames": [
+        "annoyed_0",
+        "annoyed_1",
+        "annoyed_2",
+        "annoyed_3",
+        "annoyed_4",
+        "annoyed_5"
+      ],
+      "fps": 5,
+      "loop": false,
+      "priority": 4
+    },
+    "sit": {
+      "frames": [
+        "sit_0",
+        "sit_1",
+        "sit_2"
+      ],
+      "fps": 3,
+      "loop": false,
+      "holdMs": 600
+    },
+    "stretch": {
+      "frames": [
+        "stretch_0",
+        "stretch_1",
+        "stretch_2",
+        "stretch_3",
+        "stretch_4",
+        "stretch_5"
+      ],
+      "fps": 5,
+      "loop": false,
+      "holdMs": 300
+    },
+    "happy": {
+      "frames": [
+        "happy_0",
+        "happy_1",
+        "happy_2",
+        "happy_3"
+      ],
+      "fps": 5,
+      "loop": false,
+      "holdMs": 300
+    },
+    "eat": {
+      "frames": [
+        "eat_0",
+        "eat_1",
+        "eat_2",
+        "eat_3",
+        "eat_4",
+        "eat_5",
+        "eat_6",
+        "eat_7",
+        "eat_8",
+        "eat_9",
+        "eat_10",
+        "eat_11"
+      ],
+      "fps": 4,
+      "loop": false
+    },
+    "crawl": {
+      "frames": [
+        "crawl_0",
+        "crawl_1",
+        "crawl_2",
+        "crawl_3",
+        "crawl_4",
+        "crawl_5"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "climb": {
+      "frames": [
+        "climb_0",
+        "climb_1",
+        "climb_2",
+        "climb_3",
+        "climb_4",
+        "climb_5"
+      ],
+      "fps": 5,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        "jump_0",
+        "jump_1",
+        "jump_2",
+        "jump_3",
+        "jump_4",
+        "jump_5",
+        "jump_6"
+      ],
+      "fps": 9,
+      "loop": false
+    },
+    "petting": {
+      "frames": [
+        "petting_0",
+        "petting_1",
+        "petting_2",
+        "petting_3"
+      ],
+      "fps": 5,
+      "loop": true,
+      "priority": 5
+    },
+    "petting_happy": {
+      "frames": [
+        "petting_happy_0",
+        "petting_happy_1"
+      ],
+      "fps": 5,
+      "loop": false,
+      "priority": 5,
+      "holdMs": 600
+    },
+    "tail_annoyed": {
+      "frames": [
+        "tail_annoyed_0",
+        "tail_annoyed_1",
+        "tail_annoyed_2"
+      ],
+      "fps": 7,
+      "loop": false,
+      "priority": 5,
+      "cooldownMs": 10000
+    },
+    "roll": {
+      "frames": [
+        "roll_0",
+        "roll_1",
+        "roll_2",
+        "roll_3",
+        "roll_4",
+        "roll_5",
+        "roll_6",
+        "roll_7"
+      ],
+      "fps": 6,
+      "loop": false,
+      "holdMs": 1700,
+      "priority": 5
+    },
+    "knead": {
+      "frames": [
+        "knead_0",
+        "knead_1",
+        "knead_2",
+        "knead_3",
+        "knead_4",
+        "knead_5"
+      ],
+      "fps": 6,
+      "loop": true,
+      "holdMs": 2000,
+      "priority": 5
+    },
+    "run": {
+      "frames": [
+        "run_0",
+        "run_1",
+        "run_2",
+        "run_3",
+        "run_4"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "pounce": {
+      "frames": [
+        "pounce_0",
+        "pounce_1",
+        "pounce_2",
+        "pounce_3",
+        "pounce_4",
+        "pounce_5"
+      ],
+      "fps": 10,
+      "loop": false,
+      "priority": 6
+    },
+    "swat": {
+      "frames": [
+        "swat_0",
+        "swat_1",
+        "swat_2",
+        "swat_3",
+        "swat_4",
+        "swat_5"
+      ],
+      "fps": 12,
+      "loop": false,
+      "priority": 6
+    }
+  }
+}

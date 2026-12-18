@@ -1,0 +1,167 @@
+
+Dump of file evidence\package\desk_pet.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               6 number of sections
+        6B206A6E time date stamp Tue Dec 15 03:45:10 2026
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+              22 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.52 linker version
+          AA1600 size of code
+         1885600 size of initialized data
+               0 size of uninitialized data
+          A750F0 entry point (0000000140A750F0)
+            1000 base of code
+       140000000 image base (0000000140000000 to 0000000142329FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+         232A000 size of image
+             400 size of headers
+               0 checksum
+               2 subsystem (Windows GUI)
+            8160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+         2277EC4 [     208] RVA [size] of Import Directory
+         2315000 [    CBD8] RVA [size] of Resource Directory
+         227F000 [   95CE8] RVA [size] of Exception Directory
+               0 [       0] RVA [size] of Certificates Directory
+         2322000 [    7238] RVA [size] of Base Relocation Directory
+         2019170 [      54] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+         2019380 [      28] RVA [size] of Thread Storage Directory
+         2019030 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+          AA3000 [     D08] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+  AA1570 virtual size
+    1000 virtual address (0000000140001000 to 0000000140AA256F)
+  AA1600 size of raw data
+     400 file pointer to raw data (00000400 to 00AA19FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+ 17D7D94 virtual size
+  AA3000 virtual address (0000000140AA3000 to 000000014227AD93)
+ 17D7E00 size of raw data
+  AA1A00 file pointer to raw data (00AA1A00 to 022797FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    6B206A6E cv            25 020196FC  20180FC    Format: RSDS, {E9D74FB1-DD3F-4459-8E74-9FB3FA4641DC}, 1, desk_pet.pdb
+    6B206A6E feat          14 02019724  2018124    Counts: Pre-VC++ 11.00=603, C/C++=72, /GS=72, /sdl=0, guardN=60
+    6B206A6E coffgrp      404 02019738  2018138
+
+SECTION HEADER #3
+   .data name
+    3968 virtual size
+ 227B000 virtual address (000000014227B000 to 000000014227E967)
+    1400 size of raw data
+ 2279800 file pointer to raw data (02279800 to 0227ABFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+   95CE8 virtual size
+ 227F000 virtual address (000000014227F000 to 0000000142314CE7)
+   95E00 size of raw data
+ 227AC00 file pointer to raw data (0227AC00 to 023109FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+   .rsrc name
+    CBD8 virtual size
+ 2315000 virtual address (0000000142315000 to 0000000142321BD7)
+    CC00 size of raw data
+ 2310A00 file pointer to raw data (02310A00 to 0231D5FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #6
+  .reloc name
+    7238 virtual size
+ 2322000 virtual address (0000000142322000 to 0000000142329237)
+    7400 size of raw data
+ 231D600 file pointer to raw data (0231D600 to 023249FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+        4000 .data
+       96000 .pdata
+     17D8000 .rdata
+        8000 .reloc
+        D000 .rsrc
+      AA2000 .text

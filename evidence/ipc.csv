@@ -1,0 +1,60 @@
+type,literal,main_js_lines,native_literal_offset_if_contiguous
+command,apply_unlock_link,96144,0x1efa1f0
+command,delete_pet_package,97977,0x1f115db
+command,download_official_cat,96145,0x1f1162c
+command,end_official_cat_trial,96148 97878 109625,0x1efbcb8
+command,get_cursor_position,99551,0x1efbad0
+command,get_device_diagnostics,100783 110307,
+command,get_holiday_overlay,10347,0x1efbc31
+command,get_official_cat_trial,96147,0x1efbca2
+command,get_official_cats_state,96143,0x1efbc73
+command,get_pet_bubble,10408,0x1efbc44
+command,get_window_bounds,101636,0x1efbb29
+command,hide_main,,0x1efbb91
+command,hide_pet_bubble,97116,0x1f1161d
+command,hide_settings,110336,0x1efbb7b
+command,import_pet_package,97971,0x1efa0a0
+command,import_pet_package_from_folder,97974,
+command,import_pet_package_path,96152,0x1f11662
+command,is_primary_mouse_button_pressed,99541,
+command,list_pet_packages,97967,0x1f115b8
+command,move_pet_window,101579,0x1efbb02
+command,open_macos_privacy_settings,110562 110571,0x1efbbd7
+command,open_third_party_notices,,0x1efbb9a
+command,open_windows_startup_settings,110467,0x1efbbb2
+command,quit_app,100701,0x1efbbcf
+command,resize_pet_bubble,10430,0x1efbc1b
+command,resize_pet_window,99836 99949,0x1efa1b0
+command,restart_app,110694,0x1efbbf6
+command,set_app_language,97527 97552,0x1efa290
+command,set_cursor_passthrough,101683,0x1efbae6
+command,set_holiday_overlay,98168,0x1f1160a
+command,set_pet_sleeping,100008 100558,0x1efa280
+command,set_pet_window_position,99254 99838 101125,0x1efbb3a
+command,show_main,,0x1efbb88
+command,show_pet_bubble,97115,0x1f115ef
+command,show_settings,100666 100675 100684 100693 101722 101811 101924 102019 110332,0x1efbb6e
+command,start_device_listening,100064,0x1f11575
+command,start_official_cat_trial,96146,0x1f1164a
+command,take_pending_open_requests,96150,0x1efbc52
+event,companion-command,97212 97413,
+event,companion-status-changed,97246 109098,
+event,device-changed,100069 110296,0x1ef1906
+event,holiday-cancel,99800,0x1ef1acc
+event,holiday-overlay-changed,10346,0x1f0fde1
+event,open-official-cats,100676 109385 110134,0xaa3be2
+event,open-requests-available,109388,0xaa4470
+event,perf-probe,99797,
+event,pet-activity-changed,97606 100113 109809,
+event,pet-bubble-action,10474 97414 100133 101718 101805,
+event,pet-bubble-changed,10402,0x1f0fd3e
+event,pet-guide-restart,100142 110175,
+event,pet-package-changed,97416 97880 101804 101905 109379 109736,0x1ef18bd
+event,pet-visibility-changed,101911,0x1ef1ada
+event,pet-window-scale-changed,100124,0x1efbcd2
+event,rdev-error,100084 110305,0x1f1c102
+event,settings-changed,97415 97532 97551 97563 97574 97580 100093 109380 110248,
+event,settings-focus-play,100685 110242,
+event,settings-focus-rename,100667 109739,
+event,settings-visibility-changed,110257,0x1ef19d0
+event,trigger-check-update,101723 110267,0xaa3bce

@@ -1,0 +1,232 @@
+
+Dump of file .\Mochi.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    user32.dll
+             14008B390 Import Address Table
+             142A749C0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 UpdateLayeredWindow
+                           0 CreateIconFromResourceEx
+                           0 RegisterWindowMessageW
+                           0 EndMenu
+                           0 LoadCursorW
+                           0 RegisterClassW
+                           0 IsWindowVisible
+                           0 FindWindowW
+                           0 SetProcessDpiAwarenessContext
+                           0 SetWindowPos
+                           0 CreateWindowExW
+                           0 GetAsyncKeyState
+                           0 SetTimer
+                           0 SetWindowTextW
+                           0 ShowWindow
+                           0 MessageBoxW
+                           0 ReleaseCapture
+                           0 DestroyMenu
+                           0 TrackPopupMenuEx
+                           0 SetMenuInfo
+                           0 GetWindowRect
+                           0 SetForegroundWindow
+                           0 AppendMenuW
+                           0 CreatePopupMenu
+                           0 InvalidateRect
+                           0 DispatchMessageW
+                           0 TranslateMessage
+                           0 GetMenuState
+                           0 GetMenuItemID
+                           0 MenuItemFromPoint
+                           0 SendMessageW
+                           0 ClientToScreen
+                           0 GetMessageW
+                           0 SetCapture
+                           0 GetCursorPos
+                           0 RegisterRawInputDevices
+                           0 DestroyIcon
+                           0 GetSystemMetrics
+                           0 DestroyWindow
+                           0 GetMonitorInfoW
+                           0 MonitorFromPoint
+                           0 ModifyMenuW
+                           0 CheckMenuItem
+                           0 GetSubMenu
+                           0 PostMessageW
+                           0 DefWindowProcW
+                           0 PostQuitMessage
+
+    api-ms-win-shcore-scaling-l1-1-1.dll
+             14008B2F0 Import Address Table
+             142A74920 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 GetDpiForMonitor
+
+    shell32.dll
+             14008B380 Import Address Table
+             142A749B0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 Shell_NotifyIconW
+
+    kernel32.dll
+             14008B340 Import Address Table
+             142A74970 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 GetModuleHandleW
+                           0 FreeLibrary
+                           0 LoadLibraryExW
+
+    gdi32.dll
+             14008B310 Import Address Table
+             142A74940 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 CreateDIBSection
+                           0 DeleteDC
+                           0 SelectObject
+                           0 DeleteObject
+                           0 CreateCompatibleDC
+
+    api-ms-win-core-synch-l1-2-0.dll
+             14008B2D0 Import Address Table
+             142A74900 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WaitOnAddress
+                           0 WakeByAddressSingle
+                           0 WakeByAddressAll
+
+    bcryptprimitives.dll
+             14008B300 Import Address Table
+             142A74930 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 ProcessPrng
+
+    KERNEL32.dll
+             14008B000 Import Address Table
+             142A74630 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         385 HeapSize
+                         3E4 LCMapStringW
+                          B3 CompareStringW
+                         61A VirtualProtect
+                         308 GetStringTypeW
+                         593 SetStdHandle
+                         1EA GetCPInfo
+                         2C6 GetOEMCP
+                         1DB GetACP
+                         3BE IsValidCodePage
+                         5FB UnhandledExceptionFilter
+                         3B0 IsDebuggerPresent
+                         3B8 IsProcessorFeaturePresent
+                         1FF GetCommandLineA
+                         660 WriteFile
+                         12F DeleteCriticalSection
+                         397 InitializeCriticalSectionEx
+                         3F0 LeaveCriticalSection
+                         157 EnterCriticalSection
+                         153 EncodePointer
+                         1C4 FlsGetValue
+                         498 RaiseException
+                         513 RtlPcToFileHeader
+                         517 RtlUnwindEx
+                         301 GetStartupInfoW
+                         5B8 SetUnhandledExceptionFilter
+                         39A InitializeSListHead
+                         31A GetSystemTimeAsFileTime
+                         1B4 FindNextFileW
+                         482 QueryPerformanceFrequency
+                         2A2 GetModuleHandleA
+                         1D0 FormatMessageW
+                         27A GetFileType
+                         3BA IsThreadAFiber
+                         1C6 FlsSetValue
+                         2A4 GetModuleHandleExW
+                         1C2 FlsAlloc
+                         1C3 FlsFree
+                         229 GetConsoleOutputCP
+                         225 GetConsoleMode
+                         65F WriteConsoleW
+                         423 MultiByteToWideChar
+                         2A1 GetModuleFileNameW
+                         37C HeapAlloc
+                          9D CloseHandle
+                         28D GetLastError
+                         1D3 FreeEnvironmentStringsW
+                         625 WaitForSingleObject
+                         578 SetLastError
+                         285 GetFullPathNameW
+                         246 GetCurrentThreadId
+                         41C MoveFileExW
+                         566 SetFileInformationByHandle
+                          E6 CreateFileW
+                         303 GetStdHandle
+                         241 GetCurrentProcess
+                         2E4 GetProcessHeap
+                         380 HeapFree
+                         383 HeapReAlloc
+                         481 QueryPerformanceCounter
+                         242 GetCurrentProcessId
+                         1C8 FlushFileBuffers
+                         509 RtlCaptureContext
+                         511 RtlLookupFunctionEntry
+                         518 RtlVirtualUnwind
+                         56C SetFileTime
+                         272 GetFileInformationByHandle
+                         273 GetFileInformationByHandleEx
+                         5D8 TerminateProcess
+                         262 GetEnvironmentStringsW
+                          D4 CreateDirectoryW
+                         569 SetFilePointerEx
+                          14 AddVectoredExceptionHandler
+                         5AB SetThreadStackGuarantee
+                         245 GetCurrentThread
+                         23A GetCurrentDirectoryW
+                         200 GetCommandLineW
+                         68E lstrlenW
+                         1A3 FindFirstFileExW
+                         19D FindClose
+                         186 ExitProcess
+                         2DD GetProcAddress
+                         64C WideCharToMultiByte
+                         626 WaitForSingleObjectEx
+                         3F4 LoadLibraryA
+                          F3 CreateMutexA
+                         4E6 ReleaseMutex
+                         264 GetEnvironmentVariableW
+                         55A SetEnvironmentVariableW
+
+    ntdll.dll
+             14008B360 Import Address Table
+             142A74990 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         52C RtlNtStatusToDosError
+                         218 NtReadFile
+                         2A7 NtWriteFile
+
+  Summary
+
+        2000 .data
+        1000 .fptable
+        5000 .pdata
+     29EB000 .rdata
+        2000 .reloc
+        2000 .rsrc
+       8A000 .text
